@@ -59,15 +59,15 @@ import androidx.compose.ui.unit.sp
 // Colores de la marca (los mismos de brand/logo).
 object Brand {
     val LightWhite = Color(0xFFF4F6F8)
-    val Amber = Color(0xFFFFB224)
+    val Amber = Color(0xFFFF4FA3) // VIOLENT RABBIT: rosa neón (antes ámbar)
 }
 
 /** Colores que se repiten entre los temas: tinta (fondo oscuro), tinta y papel del claro, y su ámbar. */
-private val Ink = Color(0xFF0E1013)
-private val Good = Color(0xFF3FB27F)
-private val LightInk = Color(0xFF16181C)
-private val LightPaper = Color(0xFFE9ECF0)
-private val LightAmber = Color(0xFFE59500)
+private val Ink = Color(0xFF160A2E) // VIOLENT RABBIT: morado profundo
+private val Good = Color(0xFF2EE6D0) // VIOLENT RABBIT: verde azulado neón
+private val LightInk = Color(0xFF2A1052)
+private val LightPaper = Color(0xFFF6E9FF)
+private val LightAmber = Color(0xFFD63384)
 
 @Immutable
 data class Colors(
@@ -159,37 +159,38 @@ internal fun contrast(a: Color, b: Color): Float {
 
 // Estilo limpio (Irving, 2026-11-01: "más estilo Apple o DuduAuto"): tarjetas lisas sin
 // borde sobre un fondo apenas distinto, texto secundario gris y el color de realce solo en lo importante.
+// VIOLENT RABBIT: atardecer pixel / synthwave (morado profundo, rosa y turquesa neón).
 val DarkColors = Colors(
     dark = true,
     background = Ink,
-    surface = Color(0xFF1A1D22),
-    surfaceHigh = Color(0xFF262A31),
-    line = Color(0xFF2A2F37),
-    text = Brand.LightWhite,
-    textMuted = Color(0xFF8B939E),
+    surface = Color(0xFF241040),
+    surfaceHigh = Color(0xFF33195C),
+    line = Color(0xFF4A2A7A),
+    text = Color(0xFFF6EFFF),
+    textMuted = Color(0xFFB8A6D9),
     accent = Brand.Amber,
     danger = Color(0xFFFF6B5E),
-    warning = Brand.Amber,
+    warning = Color(0xFFFFB224),
     good = Good,
-    primary = Brand.LightWhite,
+    primary = Brand.Amber,
     onPrimary = Ink,
 )
 
 val LightColors = Colors(
     dark = false,
     background = LightPaper,
-    surface = Color.White,
-    surfaceHigh = Color(0xFFF0F2F5),
-    line = Color(0xFFE3E6EA),
+    surface = Color(0xFFFFF7FF),
+    surfaceHigh = Color(0xFFF0DFFF),
+    line = Color(0xFFDCC7F5),
     text = LightInk,
     // ≥ 4.5 sobre el fondo, lo elevado y la tarjeta (el #7D8590 de antes daba 3.1 sobre el fondo).
-    textMuted = Color(0xFF626A75),
+    textMuted = Color(0xFF6B558F),
     accent = LightAmber,
     danger = Color(0xFFD93A2B),
-    warning = LightAmber,
-    good = Good,
-    primary = LightInk,
-    onPrimary = LightPaper,
+    warning = Color(0xFFE59500),
+    good = Color(0xFF0E7A6B),
+    primary = Color(0xFF5B2EE5),
+    onPrimary = Color.White,
 )
 
 val LocalColors = staticCompositionLocalOf { DarkColors }
