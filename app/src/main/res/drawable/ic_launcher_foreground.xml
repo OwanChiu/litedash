@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Temporada navideña: la marca sin su punto ámbar (ahora es la borla) y el gorro encima.
-     Medidas de litedash-claude/marca/navidad/construir.py. En enero regresa el vector de siempre. -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ic_launcher_mark_holiday" />
-    <item android:left="24.54dp" android:top="19.29dp" android:right="19.76dp" android:bottom="33.68dp">
-        <bitmap android:src="@drawable/holiday_hat" android:gravity="fill" />
-    </item>
-</layer-list>
+<!-- VIOLENT RABBIT: foreground del icono adaptativo (conejo pixel sobre atardecer). -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/rabbit_launcher"
+    android:gravity="fill" />
