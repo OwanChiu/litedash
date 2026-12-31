@@ -50,7 +50,7 @@ class DesignsTest {
         assertEquals(DESIGNS.size, DESIGNS.map { it.id }.toSet().size)
         assertEquals("graphite", FACTORY_DESIGN.id)
         // Todos con su fondo de litedash.dev menos Ruta (su fondo es el mapa).
-        assertEquals(listOf("route"), DESIGNS.filter { it.wallpaper == null }.map { it.id })
+        assertEquals(listOf("graphite", "route"), DESIGNS.filter { it.wallpaper == null }.map { it.id })
     }
 
     @Test
@@ -78,9 +78,14 @@ class DesignsTest {
 
     @Test
     fun graphiteIsWhatANewInstallAlreadyHas() {
-        // Lo de fábrica ya es Grafito: arrancar con él no cambia ningún color.
-        assertTrue(FACTORY_DESIGN.matches(factory, ownCar = false))
-        assertEquals(factory, FACTORY_DESIGN.over(factory, ownCar = false))
+        // VIOLENT RABBIT: el de fábrica trae sus colores; ponerlo sobre lo de fábrica solo cambia eso.
+        val rabbit = factory.copy(
+            accent = 0xFFFF4FA3.toInt(), cards = 0xFF3B1470.toInt(),
+            mapLook = MapLook.parse("").copy(palette = MapPalettes.INTERFACE).encode().ifEmpty { null },
+            carColor = 0xFF1D0B38.toInt(),
+        )
+        assertTrue(FACTORY_DESIGN.matches(rabbit, ownCar = false))
+        assertEquals(rabbit, FACTORY_DESIGN.over(rabbit, ownCar = false))
     }
 
     @Test
