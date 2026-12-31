@@ -91,9 +91,17 @@ private fun glass(x: Float) = MIN_OPACITY + (1f - MIN_OPACITY) * x
 
 /** Los Diseños en el orden de su galería; el primero es el de fábrica. Todos gratis. */
 val DESIGNS = listOf(
+    // VIOLENT RABBIT (el de fábrica): atardecer pixel synthwave. Sin fondo remoto: el conejo va
+    // sembrado en la app (Preferences, primera vez) y un fondo de litedash.dev lo pisaría.
     Design(
         "graphite", R.string.design_graphite, R.string.design_graphite_tagline, Template.DESIGN_GRAPHITE, ThemeMode.DARK,
-        wallpaper = "grafito-cielo", carColor = Color(0xFFC9CED4), tones = tones(0xFF5AA9FF, 0xFFFF5A4F, 0xFF4CD98A),
+        wallpaper = null, carColor = Color(0xFF1D0B38), cardColor = Color(0xFF3B1470), accent = Color(0xFFFF4FA3),
+        mapPalette = MapPalettes.INTERFACE,
+        tones = listOf(
+            Tone(Color(0xFF2EE6D0), cardColor = Color(0xFF0E3A5C)),
+            Tone(Color(0xFFB07CFF), cardColor = Color(0xFF2A0A4A)),
+            Tone(Color(0xFFFF9A3D), cardColor = Color(0xFF5A1E3C)),
+        ),
     ),
     Design(
         "cloud", R.string.design_cloud, R.string.design_cloud_tagline, Template.DESIGN_CLOUD, ThemeMode.LIGHT,
