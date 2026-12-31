@@ -1,0 +1,35 @@
+name: VIOLENT RABBIT build
+
+# 手動按一下就編（Actions 分頁 → 這個 workflow → Run workflow），push 到 main 也會自動編。
+# 不需要任何 secret：沒有簽章設定時，assembleGithubRelease 自動用 debug 簽章
+# （見 app/build.gradle.kts 的 signingConfig 邏輯）。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: rabbit-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK (github release, debug-signed)
+        run: ./gradlew assembleGithubRelease --console=plain
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: violent-rabbit-apk
+          path: app/build/outputs/apk/github/release/app-github-release.apk
+          if-no-files-found: error
